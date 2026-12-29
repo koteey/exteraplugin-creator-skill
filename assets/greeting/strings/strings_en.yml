@@ -1,0 +1,4 @@
+title: Greeting
+description: Shows an example in settings
+message: Hello, {name}!
+friend: friend

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Плагины exteraGram"
+  short_description: "Создание и проверка плагинов .plugin и .elyx"
+  default_prompt: "Используй $exteragram для сборки и проверки плагина exteraGram."

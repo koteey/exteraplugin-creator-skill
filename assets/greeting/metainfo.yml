@@ -1,0 +1,6 @@
+id: greeting_demo
+name: "{title}"
+description: "{description}"
+version: "1.0.0"
+app_version: ">=12.5.1"
+sdk_version: ">=1.4.5.3"

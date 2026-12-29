@@ -1,0 +1,47 @@
+from typing import Any, List
+from base_plugin import BasePlugin, HookResult, HookStrategy
+from ui.settings import Header, Input, Text
+
+__id__ = "hello_example"
+__name__ = "Hello Example"
+__description__ = "Заменяет команду .hello приветствием"
+__author__ = "exteraGram examples"
+__version__ = "1.0.0"
+__app_version__ = ">=12.5.1"
+__sdk_version__ = ">=1.4.4.3"
+
+DEFAULT_TEMPLATE = "Привет, {name}!"
+
+class HelloPlugin(BasePlugin):
+    def on_plugin_load(self):
+        self.add_on_send_message_hook()
+        self.logger.info("Loaded")
+
+    def create_settings(self) -> List[Any]:
+        return [
+            Header(text="Приветствие"),
+            Input(key="template", text="Шаблон", default=DEFAULT_TEMPLATE,
+                  subtext="Используй {name} для имени"),
+            Text(text="Пример", subtext=".hello Alice"),
+        ]
+
+    def on_send_message_hook(self, account: int, params: Any) -> HookResult:
+        message = getattr(params, "message", None)
+        if not isinstance(message, str):
+            return HookResult()
+        parts = message.strip().split(maxsplit=1)
+        if not parts or parts[0] != ".hello":
+            return HookResult()
+        name = parts[1].strip() if len(parts) > 1 else ""
+        if not name:
+            params.message = "Использование: .hello <имя>"
+        else:
+            template = self.get_setting("template", DEFAULT_TEMPLATE)
+            try:
+                params.message = str(template).format(name=name)
+            except (KeyError, IndexError, ValueError):
+                self.logger.exception("Invalid greeting template")
+                params.message = "Некорректный шаблон: используй {name}."
+        if hasattr(params, "entities"):
+            params.entities = None
+        return HookResult(strategy=HookStrategy.MODIFY, params=params)

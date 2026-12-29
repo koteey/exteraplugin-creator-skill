@@ -1,0 +1,4 @@
+title: Приветствие
+description: Показывает пример в настройках
+message: Привет, {name}!
+friend: друг
